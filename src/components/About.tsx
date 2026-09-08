@@ -21,7 +21,7 @@ export default function About() {
             style={{ fontSize: "clamp(0.9rem, 1rem, 1.1rem)" }}
           >
             <p>
-              I&apos;m a third-year <span className="font-semibold">Computer Science</span> student at{" "}
+              I&apos;m a fourth-year <span className="font-semibold">Computer Science</span> student at{" "}
               <a
                 href="https://www.mcgill.ca"
                 target="_blank"
@@ -30,8 +30,25 @@ export default function About() {
               >
                 McGill University
               </a>{" "}
-              pursuing a minor in <span className="font-semibold">Entrepreneurship</span>. I&apos;m passionate about
-              building software that solves real problems.
+              interning at{" "}
+              <a
+                href="https://www.coveo.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline-slide font-semibold text-[brown]"
+              >
+                Coveo
+              </a>{" "}
+              and building with{" "}
+              <a
+                href="https://www.hack4impact.org/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline-slide font-semibold text-[brown]"
+              >
+                Hack4Impact
+              </a>
+              , passionate about creating software that solves real problems.
             </p>
             <p>
               My journey in tech started when I took an introductory programming course at <a
@@ -41,7 +58,7 @@ export default function About() {
                 className="underline-slide font-semibold text-[brown]"
               >
                 John Abbott College
-              </a>. Since then, I&apos;ve invested all my free time in learning new technologies and building cool stuff. 
+              </a>. Since then, I&apos;ve invested my free time in learning new technologies and building cool stuff. 
             </p>
             <p>
               When I&apos;m not coding, I might be <span className="italic">snowboarding</span>, <span className="italic">travelling</span>, <span className="italic">taking photos of landscapes</span> or <span className="italic">planning my next trip</span>. One of my most recent accomplishments was hitchhiking from Bulgaria to Romania in a day (ask me about it!).
@@ -89,7 +106,7 @@ export default function About() {
                 <div className="flex items-center gap-3">
                   <span className="text-sm">Resume {`->`}</span>
                   <a
-                    href="/ShayneLachapelle_Resume_Jul2026.pdf"
+                    href="/ShayneLachapelle_Resume_Sep2026.pdf"
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Resume"

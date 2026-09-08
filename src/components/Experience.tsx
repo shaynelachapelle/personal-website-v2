@@ -3,11 +3,24 @@ const companyLogo = (domain: string) =>
 
 const experiences = [
   {
+    role: "Software Developer Intern",
+    company: "Coveo",
+    companyHref: "https://www.coveo.com/",
+    companyLogo: companyLogo("coveo.com"),
+    period: "Sep 2026 – Present",
+    location: "Montreal, QC",
+    badge: { label: "Internship", style: "border border-black text-stone-800" },
+    bullets: [
+      "Contributing to the ML Platform team that owns the building phase of the model lifecycle, focusing on the data preparation and training infrastructure behind Coveo's AI-powered search and recommendations.",
+    ],
+    current: true,
+  },
+  {
     role: "Summer Technology Analyst",
     company: "Morgan Stanley",
     companyHref: "https://www.morganstanley.com/",
     companyLogo: companyLogo("morganstanley.com"),
-    period: "May 2026 – Present",
+    period: "May 2026 – Aug 2026",
     location: "Montreal, QC",
     badge: { label: "Internship", style: "border border-black text-stone-800" },
     bullets: [
@@ -15,7 +28,7 @@ const experiences = [
       "Built and maintained CI/CD pipelines using Jenkins to automate container build, test, and deployment workflows, and configured Prometheus and Grafana dashboards for real-time monitoring and observability of deployed services.",
       "Authored comprehensive unit tests using pytest to validate API reliability and ensure consistent behavior across cluster environments, collaborating within an Agile team of 10 using Jira for sprint planning and delivery tracking.",
     ],
-    current: true,
+    current: false,
   },
   {
     role: "Code to Give Hackathon Participant",
