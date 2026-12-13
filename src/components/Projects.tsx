@@ -1,8 +1,9 @@
 import Image from "next/image";
+import LazyVideo from "@/components/LazyVideo";
 
 type MediaSlot =
   | { type: "image"; src: string }
-  | { type: "video"; src: string }
+  | { type: "video"; src: string; poster: string }
   | { type: "vimeo"; id: string }
   | null;
 
@@ -26,7 +27,7 @@ const projects: Project[] = [
     demo: "https://www.marketcardinal.com/",
     media: [
       { type: "image", src: "/images/mc_demo_pic.png" },
-      { type: "video", src: "/videos/mc_demo_vid.mp4" },
+      { type: "video", src: "/videos/mc_demo_vid.mp4", poster: "/videos/mc_demo_vid_poster.jpg" },
     ],
     mediaRatio: "1918/946",
   },
@@ -51,7 +52,7 @@ const projects: Project[] = [
     demo: "https://shaynelachapelle.github.io/personal-website/",
     media: [
       { type: "image", src: "/images/website-preview.JPG" },
-      { type: "video", src: "/videos/personal_website_demo.mp4" },
+      { type: "video", src: "/videos/personal_website_demo.mp4", poster: "/videos/personal_website_demo_poster.jpg" },
     ],
   },
 ];
@@ -78,12 +79,9 @@ function MediaSlotView({ slot, mediaRatio }: { slot: MediaSlot; mediaRatio?: str
   if (slot?.type === "video") {
     return (
       <div className={containerClass} style={ratio}>
-        <video
+        <LazyVideo
           src={slot.src}
-          autoPlay
-          muted
-          loop
-          playsInline
+          poster={slot.poster}
           className="absolute inset-0 w-full h-full object-cover"
         />
       </div>
@@ -98,6 +96,7 @@ function MediaSlotView({ slot, mediaRatio }: { slot: MediaSlot; mediaRatio?: str
           style={{ width: "calc(100% + 80px)", height: "calc(100% + 80px)" }}
           frameBorder="0"
           allow="autoplay; fullscreen"
+          loading="lazy"
           title="Project demo"
         />
       </div>
