@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
 import localFont from "next/font/local";
+import { site } from "@/lib/site";
 import "./globals.css";
 
 const poppins = Poppins({
@@ -16,14 +17,24 @@ const gWeiss = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Shayne Lachapelle | Computer Science Student at McGill University",
-  description:
-    "Computer Science student at McGill University, Summer Technology Analyst at Morgan Stanley.",
+  metadataBase: new URL(site.url),
+  title: site.title,
+  description: site.description,
+  alternates: { canonical: "/" },
   openGraph: {
-    title: "Shayne Lachapelle | Computer Science Student at McGill University",
-    description:
-      "Computer Science Student at McGill University | Summer Technology Analyst at Morgan Stanley",
+    title: site.title,
+    description: site.description,
+    url: "/",
+    siteName: site.name,
+    locale: "en_CA",
     type: "website",
+    images: [site.ogImage],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: site.title,
+    description: site.description,
+    images: [site.ogImage],
   },
 };
 
