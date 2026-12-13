@@ -83,10 +83,16 @@ export default function Contact() {
 
       <div className="mx-auto mt-24 max-w-6xl border-t border-black/20 px-6 pt-8 flex flex-col items-center gap-4">
         <p className="text-center text-xs text-stone-600 font-sans">
-          Designed &amp; built by Shayne Lachapelle · 2026
+          Designed &amp; built by Shayne Lachapelle ·{" "}
+          <span suppressHydrationWarning>{new Date().getFullYear()}</span>
         </p>
         <button
-          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          onClick={() =>
+            window.scrollTo({
+              top: 0,
+              behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+            })
+          }
           aria-label="Back to top"
           className="text-black/25 hover:text-[brown] hover:scale-110 transition-all duration-300"
         >

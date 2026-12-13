@@ -106,7 +106,7 @@ export default function About() {
                 <div className="flex items-center gap-3">
                   <span className="text-sm">Resume {`->`}</span>
                   <a
-                    href="/ShayneLachapelle_Resume_Sep2026.pdf"
+                    href="/ShayneLachapelle_Resume.pdf"
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Resume"
