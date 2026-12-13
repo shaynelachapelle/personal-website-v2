@@ -115,7 +115,7 @@ export default function Experience() {
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={exp.companyLogo}
-                        alt={`${exp.company} logo`}
+                        alt=""
                         loading="lazy"
                         decoding="async"
                         className="hidden md:block w-10 h-10 rounded-md mt-0.5 grayscale"

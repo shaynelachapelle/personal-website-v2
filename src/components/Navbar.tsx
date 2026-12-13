@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 
 const navLinks = [
   { label: "HOME",       href: "#",           section: "" },
@@ -19,6 +19,19 @@ const navStyle: React.CSSProperties = {
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("");
+  const menuButton = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        menuButton.current?.focus();
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [open]);
 
   useEffect(() => {
     const sectionIds = navLinks.map((l) => l.section).filter(Boolean);
@@ -62,21 +75,25 @@ export default function Navbar() {
           })}
         </ul>
 
-        {/* Mobile header */}
         <div className="md:hidden flex items-center justify-between w-full">
           <a href="#" className="font-display italic text-2xl font-medium text-black hover:text-[brown] transition-colors duration-200">SL</a>
           <button
+            ref={menuButton}
             onClick={() => setOpen(!open)}
             className="relative text-2xl text-black w-8 h-8 flex items-center justify-center"
-            aria-label="Toggle menu"
+            aria-label="Menu"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
           >
-            <span className={`absolute transition-all duration-200 ${open ? "opacity-0 rotate-90 scale-50" : "opacity-100 rotate-0 scale-100"}`}>☰</span>
-            <span className={`absolute transition-all duration-200 ${open ? "opacity-100 rotate-0 scale-100" : "opacity-0 -rotate-90 scale-50"}`}>✕</span>
+            <span aria-hidden="true" className={`absolute transition-all duration-200 ${open ? "opacity-0 rotate-90 scale-50" : "opacity-100 rotate-0 scale-100"}`}>☰</span>
+            <span aria-hidden="true" className={`absolute transition-all duration-200 ${open ? "opacity-100 rotate-0 scale-100" : "opacity-0 -rotate-90 scale-50"}`}>✕</span>
           </button>
         </div>
       </nav>
 
       <div
+        id="mobile-menu"
+        inert={!open}
         className={`md:hidden overflow-hidden transition-all duration-200 ${open ? "max-h-96 opacity-100" : "max-h-0 opacity-0"}`}
         style={navStyle}
       >
