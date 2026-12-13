@@ -57,6 +57,9 @@ const projects: Project[] = [
   },
 ];
 
+const isMotion = (slot: MediaSlot) => slot?.type === "video" || slot?.type === "vimeo";
+const hasMotion = (project: Project) => project.media.some(isMotion);
+
 function GitHubIcon() {
   return (
     <svg height="18" width="18" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -65,8 +68,16 @@ function GitHubIcon() {
   );
 }
 
-function MediaSlotView({ slot, mediaRatio }: { slot: MediaSlot; mediaRatio?: string }) {
-  const containerClass = "relative w-full overflow-hidden border-2 rounded-lg border-dashed border-black";
+function MediaSlotView({
+  slot,
+  mediaRatio,
+  className = "",
+}: {
+  slot: MediaSlot;
+  mediaRatio?: string;
+  className?: string;
+}) {
+  const containerClass = `relative w-full overflow-hidden border-2 rounded-lg border-dashed border-black ${className}`;
   const ratio = { aspectRatio: mediaRatio ?? "16/9" };
 
   if (slot?.type === "image") {
@@ -99,12 +110,13 @@ function MediaSlotView({ slot, mediaRatio }: { slot: MediaSlot; mediaRatio?: str
           loading="lazy"
           title="Project demo"
         />
+        <div className="absolute inset-0" aria-hidden="true" />
       </div>
     );
   }
   return (
     <div
-      className="w-full border-2 rounded-lg border-dashed border-black/30 flex items-center justify-center text-stone-400 text-xs"
+      className={`w-full border-2 rounded-lg border-dashed border-black/30 flex items-center justify-center text-stone-400 text-xs ${className}`}
       style={ratio}
     >
       —
@@ -132,14 +144,17 @@ export default function Projects() {
               key={project.name}
               className="textured-card rounded-[20px] border-[3px] border-black p-5 card-shadow card-shadow-hover"
             >
-              {/* Two media slots */}
-              <div className="grid grid-cols-2 gap-4 mb-5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
                 {project.media.map((slot, i) => (
-                  <MediaSlotView key={i} slot={slot} mediaRatio={project.mediaRatio} />
+                  <MediaSlotView
+                    key={i}
+                    slot={slot}
+                    mediaRatio={project.mediaRatio}
+                    className={hasMotion(project) && !isMotion(slot) ? "hidden sm:block" : ""}
+                  />
                 ))}
               </div>
 
-              {/* Content */}
               <div className="flex flex-col gap-3">
                 <h3 className="font-display italic text-2xl font-medium">{project.name}</h3>
 
