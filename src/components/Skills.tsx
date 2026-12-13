@@ -141,6 +141,10 @@ function SkillBadge({ label, href, icon }: { label: string; href: string; icon?:
       <img
         src={icon.startsWith("http") ? icon : `https://cdn.simpleicons.org/${icon}`}
         alt={label}
+        width={28}
+        height={28}
+        loading="lazy"
+        decoding="async"
         style={{ display: "block", width: 28, height: 28, filter: "brightness(0)" }}
       />
     ) : (

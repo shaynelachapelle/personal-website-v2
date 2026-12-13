@@ -13,7 +13,7 @@ const navLinks = [
 
 const navStyle: React.CSSProperties = {
   backgroundImage:
-    'url("https://www.transparenttextures.com/patterns/wavecut.png"), linear-gradient(to right, bisque, #ffd8b1)',
+    'url("/images/wavecut.png"), linear-gradient(to right, bisque, #ffd8b1)',
 };
 
 export default function Navbar() {

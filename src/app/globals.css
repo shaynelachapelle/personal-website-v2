@@ -26,7 +26,7 @@
 
   body {
     @apply font-sans text-black antialiased;
-    background-image: url("https://www.transparenttextures.com/patterns/wavecut.png"),
+    background-image: url("/images/wavecut.png"),
       linear-gradient(to right, bisque, #ffd8b1);
     background-attachment: fixed;
   }
@@ -35,7 +35,7 @@
 @layer utilities {
   .textured-card {
     background-color: bisque;
-    background-image: url("https://www.transparenttextures.com/patterns/wavecut.png");
+    background-image: url("/images/wavecut.png");
   }
 
   .card-shadow {

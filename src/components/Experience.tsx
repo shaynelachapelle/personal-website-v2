@@ -116,6 +116,8 @@ export default function Experience() {
                       <img
                         src={exp.companyLogo}
                         alt={`${exp.company} logo`}
+                        loading="lazy"
+                        decoding="async"
                         className="hidden md:block w-10 h-10 rounded-md mt-0.5 grayscale"
                       />
                       <div>
