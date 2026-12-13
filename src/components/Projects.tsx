@@ -2,7 +2,7 @@ import Image from "next/image";
 import LazyVideo from "@/components/LazyVideo";
 
 type MediaSlot =
-  | { type: "image"; src: string }
+  | { type: "image"; src: string; alt: string }
   | { type: "video"; src: string; poster: string }
   | { type: "vimeo"; id: string }
   | null;
@@ -26,7 +26,11 @@ const projects: Project[] = [
     github: "https://github.com/shaynelachapelle/market-cardinal",
     demo: "https://www.marketcardinal.com/",
     media: [
-      { type: "image", src: "/images/mc_demo_pic.png" },
+      {
+        type: "image",
+        src: "/images/mc_demo_pic.png",
+        alt: "Market Cardinal home page with a news feed and live stock prices",
+      },
       { type: "video", src: "/videos/mc_demo_vid.mp4", poster: "/videos/mc_demo_vid_poster.jpg" },
     ],
     mediaRatio: "1918/946",
@@ -40,7 +44,11 @@ const projects: Project[] = [
     demo: null,
     media: [
       { type: "vimeo", id: "1138977580" },
-      { type: "image", src: "/images/cdg_group_photo.JPG" },
+      {
+        type: "image",
+        src: "/images/cdg_group_photo.JPG",
+        alt: "Code to Give 2025 team posing in a photo booth with party props",
+      },
     ],
   },
   {
@@ -51,7 +59,11 @@ const projects: Project[] = [
     github: "https://github.com/shaynelachapelle/personal-website",
     demo: "https://shaynelachapelle.github.io/personal-website/",
     media: [
-      { type: "image", src: "/images/website-preview.JPG" },
+      {
+        type: "image",
+        src: "/images/website-preview.JPG",
+        alt: "Personal website v1 home page with the name above a mountain photo",
+      },
       { type: "video", src: "/videos/personal_website_demo.mp4", poster: "/videos/personal_website_demo_poster.jpg" },
     ],
   },
@@ -83,7 +95,7 @@ function MediaSlotView({
   if (slot?.type === "image") {
     return (
       <div className={containerClass} style={ratio}>
-        <Image src={slot.src} alt="Project preview" fill sizes="(min-width: 1280px) 550px, 45vw" className="object-cover" />
+        <Image src={slot.src} alt={slot.alt} fill sizes="(min-width: 1280px) 550px, 45vw" className="object-cover" />
       </div>
     );
   }
@@ -108,7 +120,9 @@ function MediaSlotView({
           frameBorder="0"
           allow="autoplay; fullscreen"
           loading="lazy"
-          title="Project demo"
+          title="Code to Give demo"
+          tabIndex={-1}
+          aria-hidden="true"
         />
         <div className="absolute inset-0" aria-hidden="true" />
       </div>

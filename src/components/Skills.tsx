@@ -140,7 +140,7 @@ function SkillBadge({ label, href, icon }: { label: string; href: string; icon?:
       // eslint-disable-next-line @next/next/no-img-element
       <img
         src={icon.startsWith("http") ? icon : `https://cdn.simpleicons.org/${icon}`}
-        alt={label}
+        alt=""
         width={28}
         height={28}
         loading="lazy"
@@ -154,7 +154,9 @@ function SkillBadge({ label, href, icon }: { label: string; href: string; icon?:
   return (
     <div className="relative group inline-flex">
       {iconContent && (
-        <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 opacity-0 group-hover:opacity-100 scale-90 group-hover:scale-100 transition-all duration-150 pointer-events-none z-10">
+        <div
+          aria-hidden="true"
+          className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 scale-90 group-hover:scale-100 group-focus-within:scale-100 transition-all duration-150 pointer-events-none z-10">
           <div
             className="bg-white border border-black/15 rounded-xl shadow-[0_4px_14px_rgba(0,0,0,0.14)] flex items-center justify-center"
             style={{ width: 50, height: 50 }}

@@ -4,24 +4,20 @@
 
 @layer base {
   :root {
-    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: rgb(0 0 0 / 0.35) transparent;
   }
 
-  * {
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-    cursor: default;
+  @media (prefers-reduced-motion: no-preference) {
+    :root {
+      scroll-behavior: smooth;
+    }
   }
 
-  a, a *,
   button, button *,
   [role="button"], [role="button"] *,
   label, label * {
     cursor: pointer;
-  }
-
-  *::-webkit-scrollbar {
-    display: none;
   }
 
   body {
