@@ -46,6 +46,8 @@ export default function LazyVideo({ src, poster, className }: LazyVideoProps) {
       muted
       loop
       playsInline
+      disablePictureInPicture
+      disableRemotePlayback
       preload="none"
       aria-hidden="true"
       className={className}
