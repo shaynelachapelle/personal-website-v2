@@ -1,12 +1,9 @@
-const companyLogo = (domain: string) =>
-  `https://www.google.com/s2/favicons?domain=${domain}&sz=128`;
-
 const experiences = [
   {
     role: "Software Developer Intern",
     company: "Coveo",
     companyHref: "https://www.coveo.com/",
-    companyLogo: companyLogo("coveo.com"),
+    companyLogo: "/images/logos/coveo.svg",
     period: "Sep 2026 – Dec 2026",
     location: "Montreal, QC",
     badge: { label: "Internship", style: "border border-black text-stone-800" },
@@ -20,7 +17,7 @@ const experiences = [
     role: "Summer Technology Analyst",
     company: "Morgan Stanley",
     companyHref: "https://www.morganstanley.com/",
-    companyLogo: companyLogo("morganstanley.com"),
+    companyLogo: "/images/logos/morganstanley.png",
     period: "May 2026 – Aug 2026",
     location: "Montreal, QC",
     badge: { label: "Internship", style: "border border-black text-stone-800" },
@@ -34,7 +31,7 @@ const experiences = [
     role: "Power Platform Developer",
     company: "Pro Service 365",
     companyHref: "https://proservice365.com/",
-    companyLogo: companyLogo("proservice365.com"),
+    companyLogo: "/images/logos/proservice365.png",
     period: "Summers 2024 & 2025",
     location: "Saint-Laurent, QC",
     badge: { label: "Internship", style: "border border-black text-stone-800" },
@@ -83,16 +80,16 @@ export default function Experience() {
 
                 <div className="textured-card rounded-[20px] border border-black p-5 card-shadow card-shadow-hover">
                   <div className="flex flex-wrap items-start justify-between gap-3 mb-4">
-                    <div className="flex items-start gap-3">
+                    <div className="flex items-center gap-3">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={exp.companyLogo}
                         alt=""
                         loading="lazy"
                         decoding="async"
-                        className="hidden md:block w-10 h-10 rounded-md mt-0.5 grayscale"
+                        className="h-9 w-9 shrink-0 rounded-md md:h-10 md:w-10"
                       />
-                      <div>
+                      <div className="min-w-0">
                         <h3 className="font-semibold text-black">{exp.role}</h3>
                         <a
                             href={exp.companyHref}
