@@ -97,6 +97,63 @@
     .name-ink { animation: none; fill-opacity: 1; }
   }
 
+  .mascot {
+    animation: mascotWalk var(--walk-duration, 100s) linear infinite;
+  }
+
+  .mascot-foot-a,
+  .mascot-foot-b {
+    animation: mascotStep 0.8s infinite;
+  }
+
+  .mascot-foot-b {
+    animation-delay: -0.4s;
+  }
+
+  .mascot-eyes {
+    animation: mascotBlink 5s infinite;
+  }
+
+  .mascot-thumb {
+    opacity: 0;
+  }
+
+  .mascot:hover,
+  .mascot:hover .mascot-foot-a,
+  .mascot:hover .mascot-foot-b {
+    animation-play-state: paused;
+  }
+
+  .mascot:hover .mascot-thumb {
+    opacity: 1;
+  }
+
+  @keyframes mascotWalk {
+    0%      { left: 0; transform: scaleX(1); }
+    49.99%  { left: calc(100% - var(--mascot-w, 54px)); transform: scaleX(1); }
+    50%     { left: calc(100% - var(--mascot-w, 54px)); transform: scaleX(-1); }
+    99.99%  { left: 0; transform: scaleX(-1); }
+    100%    { left: 0; transform: scaleX(1); }
+  }
+
+  @keyframes mascotStep {
+    0%, 49.99% { opacity: 1; }
+    50%, 100%  { opacity: 0; }
+  }
+
+  @keyframes mascotBlink {
+    0%, 95%, 100% { opacity: 1; }
+    97%           { opacity: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mascot,
+    .mascot-foot-a,
+    .mascot-foot-b,
+    .mascot-eyes { animation: none; }
+    .mascot-foot-b { opacity: 0; }
+  }
+
   .underline-slide {
     position: relative;
     text-decoration: none;
