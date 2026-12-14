@@ -1,5 +1,7 @@
 "use client";
 
+import Mascot from "./Mascot";
+
 const links = [
   {
     label: "slachapelle02@gmail.com",
@@ -90,7 +92,8 @@ export default function Contact() {
         </div>
       </div>
 
-      <div className="mx-auto mt-24 max-w-6xl border-t border-black/20 px-6 pt-8 flex flex-col items-center gap-4">
+      <div className="relative mx-auto mt-24 max-w-6xl border-t border-black/20 px-6 pt-8 flex flex-col items-center gap-4">
+        <Mascot />
         <p className="text-center text-xs text-stone-600 font-sans">
           Designed &amp; built by Shayne Lachapelle ·{" "}
           <span suppressHydrationWarning>{new Date().getFullYear()}</span>
