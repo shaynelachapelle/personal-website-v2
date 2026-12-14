@@ -1,4 +1,23 @@
 import Image from "next/image";
+import type { ReactNode } from "react";
+
+const link = (href: string, label: string) => (
+  <a
+    href={href}
+    target="_blank"
+    rel="noopener noreferrer"
+    className="underline-slide font-semibold text-[brown]"
+  >
+    {label}
+  </a>
+);
+
+const facts: { label: string; value: ReactNode }[] = [
+  { label: "Studying", value: <>Computer Science @ {link("https://www.mcgill.ca", "McGill University")}</> },
+  { label: "Interning", value: <>{link("https://www.coveo.com/", "Coveo")}, ML Platform team</> },
+  { label: "Volunteering", value: <>{link("https://mcgill.hack4impact.org/", "Hack4Impact")}, software for non-profits</> },
+  { label: "Based in", value: "Montréal, QC" },
+];
 
 export default function About() {
   return (
@@ -21,47 +40,28 @@ export default function About() {
             style={{ fontSize: "clamp(0.9rem, 1rem, 1.1rem)" }}
           >
             <p>
-              I&apos;m a fourth-year <span className="font-semibold">Computer Science</span> student at{" "}
-              <a
-                href="https://www.mcgill.ca"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline-slide font-semibold text-[brown]"
-              >
-                McGill University
-              </a>{" "}
-              interning at{" "}
-              <a
-                href="https://www.coveo.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline-slide font-semibold text-[brown]"
-              >
-                Coveo
-              </a>{" "}
-              and building with{" "}
-              <a
-                href="https://www.hack4impact.org/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline-slide font-semibold text-[brown]"
-              >
-                Hack4Impact
-              </a>
-              , passionate about creating software that solves real problems.
+              I&apos;m a graduating <span className="font-semibold">Computer Science</span> student
+              passionate about creating software that solves real problems.
             </p>
+
+            <dl className="divide-y divide-dashed divide-black/20 border-y border-dashed border-black/20">
+              {facts.map(({ label, value }) => (
+                <div key={label} className="flex items-baseline gap-4 py-2.5">
+                  <dt className="w-24 shrink-0 font-mono text-xs uppercase tracking-wider text-stone-600">
+                    {label}
+                  </dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+            </dl>
+
             <p>
-              My journey in tech started when I took an introductory programming course at <a
-                href="https://johnabbott.qc.ca/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline-slide font-semibold text-[brown]"
-              >
-                John Abbott College
-              </a>. Since then, I&apos;ve invested my free time in learning new technologies and building cool stuff. 
+              When I&apos;m not coding, I&apos;m snowboarding, travelling, taking photos of landscapes
+              or planning my next trip.
             </p>
+
             <p>
-              When I&apos;m not coding, I might be <span className="italic">snowboarding</span>, <span className="italic">travelling</span>, <span className="italic">taking photos of landscapes</span> or <span className="italic">planning my next trip</span>. One of my most recent accomplishments was hitchhiking from Bulgaria to Romania in a day (ask me about it!).
+              Ask me about: <span className="italic">hitchhiking from Bulgaria to Romania in a day</span>
             </p>
 
             <div className="pt-2 flex items-center justify-between">
@@ -125,18 +125,21 @@ export default function About() {
           </div>
 
           {/* Photo */}
-          <div className="w-full lg:max-w-[50%] shrink-0">
+          <div className="w-full px-2 sm:px-6 lg:px-0 lg:max-w-[45%] shrink-0">
             <div
-              className="relative w-full rounded-[20px] border-[3px] border-black overflow-hidden card-shadow card-shadow-hover"
-              style={{ aspectRatio: "3/2" }}
+              className="rotate-2 bg-[#fbf7f0] p-2 sm:p-3 rounded-[3px] shadow-[3px_6px_16px_rgba(0,0,0,0.35)]
+                transition-transform duration-300 ease-out hover:rotate-0 hover:scale-[1.02]
+                motion-reduce:transition-none"
             >
-              <Image
-                src="/images/25310017-min.JPG"
-                alt="Shayne Lachapelle"
-                fill
-                sizes="(min-width: 1024px) 50vw, 100vw"
-                className="object-cover"
-              />
+              <div className="relative w-full bg-stone-300" style={{ aspectRatio: "3/2" }}>
+                <Image
+                  src="/images/25310017-min.JPG"
+                  alt="Shayne Lachapelle looking out over snowy mountains"
+                  fill
+                  sizes="(min-width: 1024px) 45vw, 100vw"
+                  className="object-cover"
+                />
+              </div>
             </div>
           </div>
         </div>
