@@ -22,7 +22,7 @@ const projects: Project[] = [
     name: "Market Cardinal",
     description:
       "A modern financial news and market data platform that aggregates headlines from trusted sources and delivers real-time stock information.",
-    tags: ["JavaScript", "React", "TailwindCSS", "Supabase", "Node.js", "PostgreSQL", "Vercel"],
+    tags: ["JavaScript", "React", "Tailwind CSS", "Supabase", "Node.js", "PostgreSQL", "Vercel"],
     github: "https://github.com/shaynelachapelle/market-cardinal",
     demo: "https://www.marketcardinal.com/",
     media: [
@@ -39,7 +39,7 @@ const projects: Project[] = [
     name: "Code to Give 2025",
     description:
       "An AI-guided, transparent, multilingual donation platform for a nonprofit organization supporting victims of family violence.",
-    tags: ["React", "TypeScript", "TailwindCSS", "Go", "Python", "Flask", "Hugging Face", "Vercel"],
+    tags: ["React", "TypeScript", "Tailwind CSS", "Go", "Python", "Flask", "Hugging Face", "Vercel"],
     github: null,
     demo: null,
     media: [
@@ -55,7 +55,7 @@ const projects: Project[] = [
     name: "Personal Website v1",
     description:
       "A personal website showcasing my skills, projects, and favourite film photos. My first attempt at building a website from scratch, a fun experiment in design and frontend development.",
-    tags: ["JavaScript", "HTML", "CSS"],
+    tags: ["JavaScript", "HTML/CSS"],
     github: "https://github.com/shaynelachapelle/personal-website",
     demo: "https://shaynelachapelle.github.io/personal-website/",
     media: [
@@ -174,11 +174,11 @@ export default function Projects() {
 
                 <p className="text-stone-800 text-sm leading-relaxed">{project.description}</p>
 
-                <div className="flex flex-wrap gap-1.5">
+                <div className="flex flex-wrap gap-2">
                   {project.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="text-sm border border-black/40 rounded px-2 py-0.5 text-stone-700"
+                      className="rounded-full border border-black/40 px-3 py-1 text-sm text-stone-800"
                     >
                       {tag}
                     </span>
