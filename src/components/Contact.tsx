@@ -5,7 +5,13 @@ const links = [
     label: "slachapelle02@gmail.com",
     href: "mailto:slachapelle02@gmail.com",
     icon: (
-      <svg height="30" width="30" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <svg
+        height="30"
+        width="30"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+      >
         <path
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -58,7 +64,8 @@ export default function Contact() {
             className="mb-10 text-stone-700 leading-relaxed text-center"
             style={{ fontSize: "clamp(0.9rem, 1rem, 1.1rem)" }}
           >
-            I&apos;m always open to new opportunities, collaborations, or a good conversation. Feel free to reach out!
+            I&apos;m always open to new opportunities, collaborations, or a good
+            conversation. Feel free to reach out!
           </p>
 
           <div
@@ -70,7 +77,9 @@ export default function Contact() {
                 key={href}
                 href={href}
                 target={href.startsWith("mailto") ? undefined : "_blank"}
-                rel={href.startsWith("mailto") ? undefined : "noopener noreferrer"}
+                rel={
+                  href.startsWith("mailto") ? undefined : "noopener noreferrer"
+                }
                 aria-label={label}
                 className="text-black hover:text-[brown] hover:scale-125 transition-all duration-300 inline-block [filter:drop-shadow(1px_1px_1px_rgba(0,0,0,0.1))]"
               >
@@ -90,13 +99,24 @@ export default function Contact() {
           onClick={() =>
             window.scrollTo({
               top: 0,
-              behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+              behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+                ? "auto"
+                : "smooth",
             })
           }
           aria-label="Back to top"
           className="text-black/25 hover:text-[brown] hover:scale-110 transition-all duration-300"
         >
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.75"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
             <path d="M12 19V5M5 12l7-7 7 7" />
           </svg>
         </button>
