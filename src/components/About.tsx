@@ -6,17 +6,17 @@ const link = (href: string, label: string) => (
     href={href}
     target="_blank"
     rel="noopener noreferrer"
-    className="underline-slide font-semibold text-[brown]"
+    className="highlight-sweep whitespace-nowrap font-semibold text-[brown]"
   >
     {label}
   </a>
 );
 
 const facts: { label: string; value: ReactNode }[] = [
-  { label: "Studying", value: <>Computer Science @ {link("https://www.mcgill.ca", "McGill University")}</> },
-  { label: "Interning", value: <>{link("https://www.coveo.com/", "Coveo")}, ML Platform team</> },
-  { label: "Volunteering", value: <>{link("https://mcgill.hack4impact.org/", "Hack4Impact")}, software for non-profits</> },
-  { label: "Based in", value: "Montréal, QC" },
+  { label: "Studying", value: link("https://www.mcgill.ca", "McGill University") },
+  { label: "Interning", value: link("https://www.coveo.com/", "Coveo") },
+  { label: "Volunteering", value: link("https://mcgill.hack4impact.org/", "Hack4Impact") },
+  { label: "Living", value: link("https://en.wikipedia.org/wiki/Montreal", "Montréal, QC") },
 ];
 
 export default function About() {
@@ -41,7 +41,7 @@ export default function About() {
           >
             <p>
               I&apos;m a graduating <span className="font-semibold">Computer Science</span> student
-              passionate about creating software that solves real problems.
+              who measures good software by how little anyone has to think about it.
             </p>
 
             <dl className="divide-y divide-dashed divide-black/20 border-y border-dashed border-black/20">
