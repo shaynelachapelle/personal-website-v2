@@ -150,7 +150,7 @@ export default function Hero() {
               href="https://www.coveo.com/"
               target="_blank"
               rel="noopener noreferrer"
-              className="pointer-events-auto font-semibold text-[brown] hover:opacity-80 transition-opacity duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[brown]"
+              className="highlight-sweep pointer-events-auto font-semibold text-[brown] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[brown]"
             >
               Coveo
             </a>
@@ -160,7 +160,7 @@ export default function Hero() {
               href="https://www.mcgill.ca"
               target="_blank"
               rel="noopener noreferrer"
-              className="pointer-events-auto font-semibold text-[brown] hover:opacity-80 transition-opacity duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[brown]"
+              className="highlight-sweep pointer-events-auto font-semibold text-[brown] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[brown]"
             >
               McGill
             </a>

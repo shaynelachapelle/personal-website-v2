@@ -95,7 +95,7 @@ export default function Experience() {
                             href={exp.companyHref}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-[brown] text-sm mt-0.5 font-medium hover:opacity-80 transition-opacity duration-200"
+                            className="highlight-sweep text-[brown] text-sm font-medium"
                           >
                             {exp.company}
                           </a>

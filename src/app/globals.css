@@ -173,4 +173,26 @@
   .underline-slide:hover::after {
     width: 100%;
   }
+
+  /* Hand-drawn highlighter stroke behind the whole text, swept in from the left. */
+  .highlight-sweep {
+    text-decoration: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath d='M2 5 Q28 1 55 4 T98 3 L99 16 Q72 19 45 17 T1 19 Z' fill='%23ffd400' fill-opacity='.6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: 0 50%;
+    background-size: 0% 100%;
+    padding-inline: 0.1em;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    transition: background-size 0.35s ease-out;
+  }
+
+  .highlight-sweep:hover,
+  .highlight-sweep:focus-visible {
+    background-size: 100% 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .highlight-sweep { transition: none; }
+  }
 }
