@@ -236,7 +236,7 @@ function CertificationCard({ cert }: { cert: Certification }) {
             href={cert.credentialHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-[brown] hover:opacity-80 transition-opacity duration-200"
+            className="highlight-sweep inline-flex items-center gap-1.5 text-[brown]"
           >
             <MedalIcon />
             View credential
@@ -245,7 +245,7 @@ function CertificationCard({ cert }: { cert: Certification }) {
             href={cert.aboutHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-stone-700 hover:text-[brown] transition-colors duration-200"
+            className="highlight-sweep text-stone-700"
           >
             About
           </a>
