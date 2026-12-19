@@ -19,6 +19,23 @@ type Project = {
 
 const projects: Project[] = [
   {
+    name: "Showup",
+    description:
+      "A campus events platform for McGill students to discover clubs and events, RSVP, and add what they're attending to their calendar. Organizations can create their own pages and post events.",
+    tags: ["JavaScript", "React", "CSS", "Node.js", "Express", "MongoDB"],
+    github: "https://github.com/shaynelachapelle/showup",
+    demo: null,
+    media: [
+      {
+        type: "image",
+        src: "/images/showup_landing.jpg",
+        alt: "Showup landing page reading Campus Events above the McGill mascot",
+      },
+      { type: "video", src: "/videos/showup_demo.mp4", poster: "/videos/showup_demo_poster.jpg" },
+    ],
+    mediaRatio: "1918/946",
+  },
+  {
     name: "Market Cardinal",
     description:
       "A modern financial news and market data platform that aggregates headlines from trusted sources and delivers real-time stock information.",
