@@ -26,12 +26,12 @@ const projects: Project[] = [
     github: "https://github.com/shaynelachapelle/showup",
     demo: null,
     media: [
+      { type: "video", src: "/videos/showup_demo.mp4", poster: "/videos/showup_demo_poster.jpg" },
       {
         type: "image",
         src: "/images/showup_landing.jpg",
         alt: "Showup landing page reading Campus Events above the McGill mascot",
       },
-      { type: "video", src: "/videos/showup_demo.mp4", poster: "/videos/showup_demo_poster.jpg" },
     ],
     mediaRatio: "1918/946",
   },
